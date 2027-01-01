@@ -1,0 +1,20 @@
+{
+ "id": "restaurant-empire",
+ "title": "Restaurant Empire",
+ "slug": "restaurant-empire",
+ "order": 3,
+ "tagline": "Grow one small kitchen into a restaurant empire.",
+ "category": "Progression Universe",
+ "tags": [
+  "Tycoon",
+  "Simulation"
+ ],
+ "version": "0.0.0",
+ "status": "planned",
+ "android_package": "com.baniantree.restaurantempire",
+ "platforms": [],
+ "languages": [
+  "en"
+ ],
+ "accessibility": []
+}
