@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 - 2027-01-02
+The whole dining room is now real 3D. Turn it with your finger and look over the cooks' shoulders, from the street cart to the hotel.
+
 ## 0.2.0 - 2027-01-02
 Rebuilt: a living dining room with animal cooks, waiters and guests, a cook line that works by itself, festival hours, star guests and a speed button.
 

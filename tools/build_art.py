@@ -67,8 +67,8 @@ for im, n in zip(cells("food-dishes.webp", 4, 3, 288), dishes): save(im, f"dishe
 items = ["rice", "lentils", "coconut", "potato", "semolina", "milk", "coffee", "banana", "tamarind", "jaggery", "coin", "bell"]
 for im, n in zip(cells("food-items.webp", 4, 3, 224), items): save(im, f"items/{n}.webp")
 names = ["elephant", "tiger", "monkey", "peacock", "bear", "rabbit", "cat", "dog", "cow", "panda", "goat", "parrot"]
-for im, n in zip(cells("food-people.webp", 4, 3, 320, 4, floor=10, low=True, haze=120, cut=[(470, 336, 690, 341)]), names): save(im, f"people/{n}.webp", 90)
+for im, n in zip(cells("food-people.webp", 4, 3, 320, 4, floor=10, low=True, haze=120, cut=[(470, 336, 690, 341)]), names): n in ("rabbit", "elephant", "monkey") and save(im, f"people/{n}.webp", 90)
 names = ["coffee", "steamer", "griddle", "pot", "fryer", "sweets", "table", "stool", "desk", "palm", "lamp", "rug"]
-for im, n in zip(cells("food-furniture.webp", 4, 3, 320, 4, floor=8, low=True, haze=40), names): save(im, f"rooms/{n}.webp", 90)
+for im, n in zip(cells("food-furniture.webp", 4, 3, 320, 4, floor=8, low=True, haze=40), names): n == "pot" and save(im, f"rooms/{n}.webp", 90)
 for n in ["cart", "cafe", "restaurant", "hotel"]: scene(f"room-{n}.webp", f"places/{n}.webp")
 brand(.505, .6, .78, .95, "items/bell.webp")

@@ -19,22 +19,22 @@
   "screenshots": [
     {
       "src": "/games/restaurant-empire/screen-desktop.jpg",
-      "alt": "A busy café with animal cooks, waiters and guests at round tables, and the menu list",
+      "alt": "A small café in 3D with animal cooks at the stoves and guests at round tables",
       "kind": "desktop"
     },
     {
       "src": "/games/restaurant-empire/screen-desktop-2.jpg",
-      "alt": "A grand hotel dining room full of guests during a festival hour",
+      "alt": "A hotel dining room in 3D, full of guests on red carpets",
       "kind": "desktop"
     },
     {
       "src": "/games/restaurant-empire/screen-phone.jpg",
-      "alt": "A busy café with animal cooks, waiters and guests at round tables, and the menu list, on a phone",
+      "alt": "A small café in 3D with animal cooks at the stoves and guests at round tables, on a phone",
       "kind": "phone"
     },
     {
       "src": "/games/restaurant-empire/screen-phone-2.jpg",
-      "alt": "A grand hotel dining room full of guests during a festival hour, on a phone",
+      "alt": "A hotel dining room in 3D, full of guests on red carpets, on a phone",
       "kind": "phone"
     }
   ],
@@ -43,7 +43,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/restaurant-empire",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -63,6 +63,7 @@
     "Desktop"
   ],
   "features": [
+    "Real 3D: drag to turn the view, pinch or scroll to come closer",
     "A dining room full of moving guests, cooks and waiters",
     "Festival hours with double pay, and star guests",
     "12 South Indian dishes to discover by pairing ingredients",
@@ -83,6 +84,7 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
+    "The whole dining room is now real 3D. Turn it with your finger and look over the cooks' shoulders, from the street cart to the hotel.",
     "Rebuilt: a living dining room with animal cooks, waiters and guests, a cook line that works by itself, festival hours, star guests and a speed button.",
     "First playable version, small on purpose."
   ],

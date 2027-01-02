@@ -13,6 +13,13 @@ func _ready() -> void:
 		main.view.lend_a_hand()
 	var ok: bool = main.game.stats.value("served") > 3
 	ok = ok and main.game.stats.value("hearts") > 0 and main.game.stats.value("buys") > 0
+	# The view turns when it is dragged.
+	var yaw: float = main.view.yaw
+	main.view.press(Vector2(20, 300))
+	main.view.move(Vector2(60, 300))
+	main.view.move(Vector2(150, 305))
+	main.view.release(Vector2(150, 305))
+	ok = ok and absf(main.view.yaw - yaw) > 0.1 and main.view.has_turned
 	main.air.bring_gift()
 	ok = ok and main.air.touch(main.air.gift_place())
 	main.set_speed(4)

@@ -33,9 +33,9 @@ func _new_game() -> void:
 	_pick = []
 	_message = ""
 	game.paid.connect(func(i: int, v: float, vip: bool) -> void:
-		var p := view.chair_at(i) - Vector2(0, view.table_size() * 0.8)
+		var p := view.chair_at(i) + Vector3(0, 1.6, 0)
 		view.say(p, "+" + BTNumber.short(v), Color("ffd84a") if vip or game.rush > 0.0 else Color.WHITE)
-		fly_coins(p, 14 if vip else 4)
+		fly_coins(view.spot(p), 14 if vip else 4)
 		BT.audio.play("perfect" if vip else "serve", randf_range(0.95, 1.15), 0.45))
 	game.cooked.connect(func(_i: int) -> void: BT.audio.play("sizzle", randf_range(0.94, 1.08), 0.3))
 	game.rushed.connect(func() -> void:
@@ -57,16 +57,16 @@ func _make_stage() -> Control:
 	view = RestaurantStage.new()
 	view.game = game
 	view.font = heading
-	view.hurried.connect(func(_i: int, p: Vector2) -> void:
+	view.hurried.connect(func(_i: int, p: Vector3) -> void:
 		view.say(p, BT.t("hud.hurry"), Color("ffcf8a"))
 		BT.audio.play("sizzle", 1.2, 0.5)
 		BT.haptics.pulse(8))
-	view.cheered.connect(func(i: int, p: Vector2) -> void:
+	view.cheered.connect(func(i: int, p: Vector3) -> void:
 		var v := game.cheer(i)
 		if v > 0.0:
 			view.love(p)
 			view.say(p, "+" + BTNumber.short(v), Color("ffb3c4"))
-			fly_coins(p, 2)
+			fly_coins(view.spot(p), 2)
 			BT.audio.play("serve", 1.35, 0.5)
 			BT.haptics.pulse(8))
 	return view
