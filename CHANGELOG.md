@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 - 2027-01-02
+Cooks, waiters and guests are now people, each one different. The rooms are calmer and easier to read.
+
 ## 0.3.0 - 2027-01-02
 The whole dining room is now real 3D. Turn it with your finger and look over the cooks' shoulders, from the street cart to the hotel.
 

@@ -5,18 +5,13 @@ from models_common import *
 WOOD, DARK, STEEL, BRASS, CREAM, LEAFY, BANANA = '#a86a3c', '#6a3f24', '#cdd5da', '#e0a83a', '#fff3dc', ('#3f8f3a', '#8fce5c'), '#4fa548'
 bit(); cloud(); slab(); disc(); star(); tree(); tree('round', leaf=('#4f9e4a', '#a8d86a'), wide=.85, seed=5); bush(flower='#ff9ab8'); flower(); rock(); grass(); lamp()
 
-# ---- animals ----
-FUR['cow'] = ('#f6f1ea', '#f5c4b4', '#6a4630')
-def apron_cook(k): return dict(top='#ffffff', pants='#5a5f74', apron='#f3ead8', hat=chef)
-def bow(c): return lambda m, h: [m.ball((.1, .07, .05), (.09 * k, h - .3, .25), c, r=(0, 0, 20 * k)) for k in (-1, 1)]
-biped('bear', 'bear', '#3f7fc0', '#4a4f66'); biped('rabbit', 'rabbit', '#e06a94', '#e06a94', skirt=True); biped('cat', 'cat', '#4aa37a', '#5a4630'); biped('dog', 'dog', '#d0503c', '#3f5570', scarf='#ffd24a')
-m = biped('cow', 'cow', '#5a78c8', '#5a78c8', skirt=True); [m.tube([(.14 * k, 1.44, 0), (.22 * k, 1.56, 0), (.2 * k, 1.64, .02)], [.05, .035, .01], '#d8c49a') for k in (-1, 1)]; m.ball((.13, .12, .1), (.17, 1.34, .17), '#5a3c2a')
-biped('panda', 'panda', '#e8863a', '#3c4050'); biped('goat', 'goat', '#8a5ab8', '#4f4664', scarf='#f2efe6')
-OWL = FUR['owl']; FUR['owl'] = ('#36b36a', '#f6e27a', '#e8442e'); m = biped('parrot', 'owl', '#e8a62c', '#37658a'); [m.ball((.05, .17, .04), (x, 1.52, -.03), c, r=(-20, 0, -x * 160)) for x, c in ((-.1, '#e8442e'), (0, '#ffd24a'), (.1, '#3f8fe0'))]
-FUR['owl'] = ('#1f7fa8', '#bfe9f2', '#1a5f86'); m = biped('peacock', 'owl', '#ffffff', '#2b3348', apron='#c0392b')
-for i in range(7): a = math.radians(-60 + i * 20); m.tube([(0, .5, -.24), (math.sin(a) * .5, .5 + math.cos(a) * .5, -.34)], [.05, .035], '#2f9c6a', n=6); m.ball((.13, .13, .03), (math.sin(a) * .62, .5 + math.cos(a) * .62, -.36), '#2f9c6a'); m.ball((.07, .07, .035), (math.sin(a) * .62, .5 + math.cos(a) * .62, -.345), '#2b55c8'); m.ball((.035, .035, .04), (math.sin(a) * .62, .5 + math.cos(a) * .62, -.335), '#ffd24a', n=1)
-FUR['owl'] = OWL
-biped('elephant', 'elephant', **apron_cook(0)); biped('tiger', 'tiger', **apron_cook(1)); biped('monkey', 'monkey', '#ffffff', '#2b3348', apron='#c0392b', hat=bow('#2b2b36'))
+# ---- people: simple shapes, each one different ----
+human('cook1', '#8a5432', '#1f1612', '#ffffff', '#5a5f74', hat='chef', apron='#f3c84a', wide=1.15); human('cook2', '#f0c8a4', '#8a4a1e', '#ffffff', '#5a5f74', 'bun', hat='chef', apron='#e8783a')
+human('waiter1', '#c98a5a', '#2a1a14', '#ffffff', '#2b3348', apron='#c0392b'); human('waiter2', '#e8b48a', '#3a2018', '#ffffff', '#2b3348', 'tail', apron='#c0392b')
+human('guest1', '#e8b48a', '#5a3018', '#3f7fc0', '#4a4f66'); human('guest2', '#a8683e', '#1c1210', '#e06a94', '#e06a94', 'long', skirt=True)
+human('guest3', '#f0c8a4', '#e0a848', '#4aa37a', '#5a4630', 'bun'); human('guest4', '#8a5432', '#1c1210', '#d0503c', '#3f5570', 'curly')
+human('guest5', '#f0c8a4', '#dcdcd6', '#5a78c8', '#5a78c8', 'bun', skirt=True, tall=.94); human('guest6', '#c98a5a', '#2a1a14', '#e8863a', '#3c4050', beard='#2a1a14', wide=1.12)
+human('guest7', '#e8b48a', '#a84a20', '#8a5ab8', '#4f4664', 'tail', tall=.8); human('guest8', '#a8683e', '#dcdcd6', '#e8c04a', '#37658a', beard='#dcdcd6')
 
 # ---- kitchen: every station is a counter 1.3 wide with its own top ----
 def counter(name, c='#c8643c'):

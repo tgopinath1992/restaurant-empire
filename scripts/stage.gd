@@ -116,8 +116,8 @@ func _build() -> void:
 	# A lane in front where the neighbours walk by.
 	slab(Vector3(0, -0.1, _deep * 0.5 + 1.6), Vector3(90, 0.3, 2.2), [Color("d9b27c"), Color("d8cdb8"), Color("d8c8b0"), Color("d4d4dc")][p])
 	slab(Vector3(0, -0.02, 0), Vector3(_wide + 0.3, 0.3, _deep + 0.3), [Color("b98a56"), Color("8a5a3a"), Color("7a4030"), Color("38426a")][p])
-	var n := ceili(_wide)
-	var m := ceili(_deep)
+	var n := ceili(_wide * 0.5)
+	var m := ceili(_deep * 0.5)
 	var q := Vector2(_wide / n, _deep / m)
 	for x in n:
 		for z in m:
@@ -136,20 +136,20 @@ func _build() -> void:
 		if p > 1:
 			still("palm", Vector3(k * (_wide * 0.5 - 0.45), 0, _deep * 0.5 - 0.5), -k, 0.8)
 	# The neighbourhood, all the way round.
-	for i in 11:
-		var a := i * TAU / 11.0 + 0.2
+	for i in 6:
+		var a := i * TAU / 6.0 + 0.2
 		var far := 13.5 + (i * 7 % 3) * 1.3
 		var at := Vector3(sin(a) * far * 1.1, -0.13, cos(a) * far)
 		if absf(at.z - _deep * 0.5 - 1.6) < 2.2:
 			at.z += 3.4
 		still(["house1", "house2", "house3"][i % 3], at, a + PI, 1.15)
-	for i in 30:
+	for i in 12:
 		var a := i * 2.4 + 0.9
 		var far := 9.0 + (i * 5 % 7) * 1.7
 		var at := Vector3(sin(a) * far * 1.1, -0.13, cos(a) * far)
 		if absf(at.z - _deep * 0.5 - 1.6) < 1.6 or (absf(at.x) < _wide * 0.5 + 1.2 and absf(at.z) < _deep * 0.5 + 1.2):
 			continue
-		still(["tree", "bush", "round", "leafpalm", "flower", "bush", "rock", "grass"][i % 8], at, a, [1.5, 1.0, 1.6, 1.5, 0.9, 1.1, 0.8, 1.2][i % 8])
+		still(["round", "bush"][i % 2], at, a, [1.6, 1.1][i % 2])
 	keep()
 	_passers.clear()
 	for i in 4:
@@ -190,8 +190,6 @@ func _walls() -> void:
 			var at := out * off + along * ((i + 0.5) / n - 0.5) * long
 			var b := Basis(Vector3.UP, side * PI * 0.5 + PI).scaled_local(Vector3(long / n / 2.0, 1, 1))
 			put_t(w + ("w" if i % 2 == (0 if side == 2 else 1) else ""), Transform3D(b, at))
-			if i % 2 == (1 if side == 2 else 0):
-				put(["art1", "art2", "art3"][(i + side) % 3] if side != 2 else "shelf", at - out * 0.1 + Vector3(0, 1.25 if side != 2 else 1.55, 0), side * PI * 0.5 + PI)
 		for k in [-0.5, 0.5]:
 			if side == 2 or along.z * k < 0.0:
 				put(w + "p", out * off + along * long * k)
@@ -262,7 +260,7 @@ func _kitchen() -> void:
 		var cooking: bool = not s.is_empty() and s.state == RestaurantGame.COOKING
 		if k < game.cooks():
 			var hop := absf(sin(_clock * (7.0 if cooking else 1.6) + k)) * (0.07 if cooking else 0.015) * _calm()
-			put("elephant" if k % 2 == 0 else "tiger", p + Vector3(0.1, 0.12 + hop + 0.3 * float(_flash.get(k, 0.0)) * _calm(), -0.78), 0.12 * sin(_clock * 2.0 + k) * _calm(), 1.05, Color(_clock * (9.0 if cooking else 1.5) + k, (0.75 if cooking else 0.12) * _calm(), 0, 0))
+			put("cook1" if k % 2 == 0 else "cook2", p + Vector3(0.1, 0.12 + hop + 0.3 * float(_flash.get(k, 0.0)) * _calm(), -0.78), 0.12 * sin(_clock * 2.0 + k) * _calm(), 1.05, Color(_clock * (9.0 if cooking else 1.5) + k, (0.75 if cooking else 0.12) * _calm(), 0, 0))
 		if s.is_empty():
 			continue
 		if cooking:
@@ -305,7 +303,7 @@ func _serve(delta: float) -> void:
 		var aim := _face(was, now) if moved > 0.002 else (0.0 if i == null else float(_looks[w]))
 		_looks[w] = lerp_angle(_looks[w], aim, minf(delta * 12.0, 1.0))
 		var going := moved > 0.002
-		put("monkey" if w % 2 == 0 else "peacock", now + Vector3(0, absf(sin(_clock * 9.0 + w)) * (0.05 if going else 0.0) * _calm(), 0), _looks[w], 0.98, Color((_clock * 10.0 if going else _clock * 1.5) + w, (0.8 if going else 0.08) * _calm(), 0, 0))
+		put("waiter1" if w % 2 == 0 else "waiter2", now + Vector3(0, absf(sin(_clock * 9.0 + w)) * (0.05 if going else 0.0) * _calm(), 0), _looks[w], 0.98, Color((_clock * 10.0 if going else _clock * 1.5) + w, (0.8 if going else 0.08) * _calm(), 0, 0))
 		if i != null and float(game.seats[i].time) > game.carry_time() * 0.18:
 			var d := Vector3(sin(_looks[w]), 0, cos(_looks[w]))
 			_food(game.seats[i].dish, now + d * 0.5 + Vector3(0, 0.8 + 0.03 * sin(_clock * 18.0) * _calm(), 0), 1.0)
@@ -329,7 +327,7 @@ func _guest(i: int) -> void:
 		p.y += absf(sin(_clock * 4.0 + i)) * 0.08 * _calm()
 	put(s.who, p, look, 0.98, act)
 	if s.vip:
-		var top := p + Vector3(0, [1.6, 1.95][int(s.who == "rabbit")], 0)
+		var top := p + Vector3(0, 1.6, 0)
 		put("crown", top, _clock, 1.3, Color(0, 0, 0.25, 0))
 		for j in 5:
 			var a := _clock * 1.2 + TAU * j / 5.0
@@ -353,7 +351,7 @@ func _over() -> void:
 		if s.is_empty():
 			continue
 		if s.state in [RestaurantGame.WAITING, RestaurantGame.COOKING, RestaurantGame.READY, RestaurantGame.CARRIED]:
-			var at := chair_at(i) + Vector3(0, 2.05 if s.who == "rabbit" or s.vip else 1.75, 0)
+			var at := chair_at(i) + Vector3(0, 2.05 if s.vip else 1.75, 0)
 			var r := clampf(scale_at(at) * 0.3, 17.0, 46.0)
 			var c := spot(at) + Vector2(r * 0.3, -r * 0.9 + 3.0 * sin(_clock * 3.0 + i) * _calm())
 			over.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.5, r * 0.75), c + Vector2(r * 0.2, r * 0.9), c + Vector2(-r * 0.4, r * 1.35)]), Color(1, 1, 1, 0.95))

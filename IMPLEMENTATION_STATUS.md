@@ -1,7 +1,7 @@
-# Status: 0.3.0, small playable version
+# Status: 0.3.1, small playable version
 
 ## New in 0.2.0
-Rebuilt: a living dining room with animal cooks, waiters and guests, a cook line that works by itself, festival hours, star guests and a speed button.
+Rebuilt: a living dining room with cooks, waiters and guests, a cook line that works by itself, festival hours, star guests and a speed button.
 
 ## In the game
 Guests walk in, sit down and order. Cooks prepare the plates, waiters carry them, and happy guests pay. You run the place: cheer guests, hurry a cook, and call for festival hours when everybody comes at once. Find 12 South Indian dishes by pairing ingredients, move from a street cart to a café, a family restaurant and a hotel kitchen, then open branches in eight cities.

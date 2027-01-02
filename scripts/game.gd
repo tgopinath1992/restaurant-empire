@@ -11,7 +11,7 @@ signal achievement(id: String)
 
 const SAVE_VERSION := 1
 enum { COMING, WAITING, COOKING, READY, CARRIED, EATING, LEAVING }
-const GUESTS := ["bear", "rabbit", "cat", "dog", "cow", "panda", "goat", "parrot"]
+const GUESTS := ["guest1", "guest2", "guest3", "guest4", "guest5", "guest6", "guest7", "guest8"]
 var cfg: Dictionary
 var wallet := BTWallet.new()
 var menu: BTLevels

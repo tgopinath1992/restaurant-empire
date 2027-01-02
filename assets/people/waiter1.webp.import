@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw7hc6gahako"
-path="res://.godot/imported/elephant.webp-48768820d8dd31ecb8e0aa85e33d3230.ctex"
+uid="uid://c5bcev34uxjcp"
+path="res://.godot/imported/waiter1.webp-fbafbd8ed513034103ca568ac45fb756.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/people/elephant.webp"
-dest_files=["res://.godot/imported/elephant.webp-48768820d8dd31ecb8e0aa85e33d3230.ctex"]
+source_file="res://assets/people/waiter1.webp"
+dest_files=["res://.godot/imported/waiter1.webp-fbafbd8ed513034103ca568ac45fb756.ctex"]
 
 [params]
 

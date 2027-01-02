@@ -151,7 +151,7 @@ func _coin() -> Texture2D:
 	return load("res://assets/items/coin.webp")
 
 func _tab_kitchen() -> void:
-	var art := {"stove": "rooms/pot", "crowd": "people/rabbit", "tips": "items/bell", "cook": "people/elephant", "waiter": "people/monkey"}
+	var art := {"stove": "rooms/pot", "crowd": "people/guest2", "tips": "items/bell", "cook": "people/cook1", "waiter": "people/waiter1"}
 	for u in game.cfg.upgrades:
 		var id: String = u.id
 		var h := card()
