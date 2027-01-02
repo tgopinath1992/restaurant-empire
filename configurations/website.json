@@ -3,8 +3,8 @@
   "slug": "restaurant-empire",
   "name": "Restaurant Empire",
   "tagline": "Grow one small kitchen into a restaurant empire.",
-  "description": "Grow one small kitchen into a restaurant empire. Regional dishes to discover by combining ingredients, starting with South Indian food.",
-  "overview": "Restaurant Empire is a planned game in the Progression Universe. Cook orders by hand, hire staff to take over each station, then tune the menu and the queue. You climb step by step: street cart, café, family restaurant, hotel kitchen, then branches in other cities. What makes it different: regional dishes to discover by combining ingredients, starting with South Indian food. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "description": "Cook and serve 12 South Indian dishes, discover new ones by pairing ingredients, and grow from a street cart to kitchens in eight cities.",
+  "overview": "One cart, two stoves and a pot of filter coffee: that is how it starts. Tap an order to cook it, then serve it while the plate glows for a perfect tip, and keep the streak going. Put two ingredients together to discover idli, masala dosa, sweet pongal, kozhukattai and more, each with a short note about the dish. Hire cooks and waiters to run the counter, move into a café, a family restaurant and a hotel kitchen, and then open branches from Madurai to Singapore. Food never burns, and a slow day never costs you anything you own. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Simulation",
@@ -16,13 +16,34 @@
     "progression"
   ],
   "coverImage": "/games/restaurant-empire/card.jpg",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "/games/restaurant-empire/screen-desktop.jpg",
+      "alt": "A street cart at sunset with coffee and rice cooking",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/restaurant-empire/screen-desktop-2.jpg",
+      "alt": "A café counter with four orders, and the menu list",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/restaurant-empire/screen-phone.jpg",
+      "alt": "A street cart at sunset with coffee and rice cooking, on a phone",
+      "kind": "phone"
+    },
+    {
+      "src": "/games/restaurant-empire/screen-phone-2.jpg",
+      "alt": "A café counter with four orders, and the menu list, on a phone",
+      "kind": "phone"
+    }
+  ],
   "trailerUrl": null,
-  "gameUrl": null,
+  "gameUrl": "https://restaurant-empire-web.vercel.app",
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/restaurant-empire",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -32,7 +53,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "coming-soon",
+  "status": "beta",
   "forKids": true,
   "ageRange": "7+",
   "devices": [
@@ -42,15 +63,31 @@
     "Desktop"
   ],
   "features": [
-    "From a street cart to branches in other cities",
-    "Cook by hand, then hire and train staff",
-    "Regional dishes to discover, starting with South Indian food",
-    "Menus and queues to tune"
+    "12 South Indian dishes to discover by pairing ingredients",
+    "Serve at the right moment for perfect tips and streaks",
+    "Four kitchens, from street cart to hotel",
+    "Cooks and waiters who keep working while you are away",
+    "Branches in eight cities",
+    "Saves on your device, with no login"
   ],
   "howToPlay": [
-    "Cook orders by hand, hire staff to take over each station, then tune the menu and the queue.",
-    "Street cart, café, family restaurant, hotel kitchen, then branches in other cities.",
-    "Regional dishes to discover by combining ingredients, starting with South Indian food."
+    "Tap an order to start cooking it.",
+    "Tap it again while it glows to serve it perfectly.",
+    "In Discover, pick two ingredients to find a new dish.",
+    "Spend coins on dishes, stoves and staff, then move to a bigger place."
   ],
-  "accent": "#F26B3A"
+  "accent": "#F26B3A",
+  "iconImage": "/games/restaurant-empire/icon.jpg",
+  "supportUrl": "https://github.com/tgopinath1992/restaurant-empire/issues/new/choose",
+  "privacyUrl": "/privacy",
+  "releaseDate": "2027-01-02",
+  "releaseNotes": [
+    "First playable version, small on purpose."
+  ],
+  "accessibility": [
+    "Keyboard play",
+    "Less movement",
+    "High contrast",
+    "Larger text"
+  ]
 }
