@@ -94,7 +94,7 @@ func test_save() -> void:
 	eq(odd.branches, 0)
 	eq(odd.known.size(), 1)
 
-## Only the autopilot and the big decisions: this is how fast a relaxed player gets on at normal speed.
+## Only now and then a helping hand, and the big decisions: this is how fast a relaxed player gets on at normal speed.
 func test_pacing() -> void:
 	seed(7)
 	var g := RestaurantGame.new()

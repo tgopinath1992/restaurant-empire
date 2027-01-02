@@ -5,7 +5,7 @@ Guests walk in, sit down and order. Cooks prepare the plates, waiters carry them
 A BanianTree Games project, made with Godot 4.7.2. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for what is done and what is not.
 
 ## Play and change it
-Open the folder in Godot 4.7.2 and press Play, or use a Codespace. Space cooks or serves the most urgent order, 1 to 5 switch tabs. A switches the autopilot, S changes the speed. Drag, or use the left and right arrows, to turn the 3D view.
+Open the folder in Godot 4.7.2 and press Play, or use a Codespace. Space cooks or serves the most urgent order, 1 to 5 switch tabs. S changes the speed. Drag, or use the left and right arrows, to turn the 3D view.
 
 ```bash
 godot --headless --path . --import
