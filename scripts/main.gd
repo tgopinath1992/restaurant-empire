@@ -74,21 +74,6 @@ func _make_stage() -> Control:
 func _worth() -> float:
 	return game.rate()
 
-func _auto() -> void:
-	if randf() < 0.35:
-		view.lend_a_hand()
-	var spent := auto_buy(game.upgrades, 0.35)
-	if not spent:
-		for id in game.known:
-			if not game.menu.is_maxed(id) and game.menu.next_cost(id) <= game.wallet.get_amount("coins") * 0.2:
-				spent = game.menu.buy(id, game.wallet)
-				break
-	if spent:
-		game.stats.add("buys")
-
-func _big() -> Callable:
-	return _move if game.can_move() and game.wallet.get_amount("coins") >= float(game.cfg.places[game.place + 1].cost) else Callable()
-
 func _make_hud() -> void:
 	_money = dark_panel()
 	hud.add_child(_money)

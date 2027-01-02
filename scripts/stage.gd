@@ -390,7 +390,7 @@ func _tap(at: Vector2) -> void:
 	if best >= 0:
 		cheered.emit(best, guest_at(best) + Vector3(0, 1.6, 0))
 
-## For the keyboard and the autopilot.
+## For the keyboard.
 func lend_a_hand() -> void:
 	for i in game.seats.size():
 		if not game.seats[i].is_empty() and not game.seats[i].happy and not game.seats[i].state in [RestaurantGame.COMING, RestaurantGame.LEAVING]:
