@@ -1,0 +1,313 @@
+{
+ "offline_cap_hours": 8,
+ "order_every": 3.6,
+ "patience": 24.0,
+ "fresh": 3.0,
+ "cold": 11.0,
+ "menu_bonus": 0.1,
+ "dishes": [
+  {
+   "id": "coffee",
+   "items": [
+    "coffee",
+    "milk"
+   ],
+   "price": 4,
+   "cook": 2.5,
+   "base_cost": 28,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "idli",
+   "items": [
+    "rice",
+    "lentils"
+   ],
+   "price": 6,
+   "cook": 3.5,
+   "base_cost": 42,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "payasam",
+   "items": [
+    "rice",
+    "milk"
+   ],
+   "price": 9,
+   "cook": 4.0,
+   "base_cost": 63,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "coconut_rice",
+   "items": [
+    "rice",
+    "coconut"
+   ],
+   "price": 13,
+   "cook": 3.5,
+   "base_cost": 91,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "dosa",
+   "items": [
+    "rice",
+    "potato"
+   ],
+   "price": 18,
+   "cook": 4.5,
+   "base_cost": 126,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "bonda",
+   "items": [
+    "potato",
+    "lentils"
+   ],
+   "price": 25,
+   "cook": 4.0,
+   "base_cost": 175,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "pongal",
+   "items": [
+    "rice",
+    "jaggery"
+   ],
+   "price": 35,
+   "cook": 5.0,
+   "base_cost": 245,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "sambar",
+   "items": [
+    "lentils",
+    "tamarind"
+   ],
+   "price": 48,
+   "cook": 4.5,
+   "base_cost": 336,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "tamarind_rice",
+   "items": [
+    "rice",
+    "tamarind"
+   ],
+   "price": 66,
+   "cook": 4.0,
+   "base_cost": 462,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "kesari",
+   "items": [
+    "semolina",
+    "jaggery"
+   ],
+   "price": 90,
+   "cook": 4.5,
+   "base_cost": 630,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "bajji",
+   "items": [
+    "banana",
+    "lentils"
+   ],
+   "price": 125,
+   "cook": 4.0,
+   "base_cost": 875,
+   "growth": 1.42,
+   "max_level": 40
+  },
+  {
+   "id": "kozhukattai",
+   "items": [
+    "coconut",
+    "jaggery"
+   ],
+   "price": 170,
+   "cook": 5.5,
+   "base_cost": 1190,
+   "growth": 1.42,
+   "max_level": 40
+  }
+ ],
+ "places": [
+  {
+   "id": "cart",
+   "cost": 0,
+   "mult": 1,
+   "stoves": 2,
+   "seats": 3,
+   "items": [
+    "coffee",
+    "milk",
+    "rice",
+    "lentils",
+    "coconut"
+   ]
+  },
+  {
+   "id": "cafe",
+   "cost": 2500,
+   "mult": 4,
+   "stoves": 3,
+   "seats": 4,
+   "items": [
+    "potato",
+    "jaggery"
+   ]
+  },
+  {
+   "id": "restaurant",
+   "cost": 90000,
+   "mult": 18,
+   "stoves": 4,
+   "seats": 5,
+   "items": [
+    "tamarind",
+    "semolina"
+   ]
+  },
+  {
+   "id": "hotel",
+   "cost": 2800000,
+   "mult": 85,
+   "stoves": 5,
+   "seats": 6,
+   "items": [
+    "banana"
+   ]
+  }
+ ],
+ "upgrades": [
+  {
+   "id": "stove",
+   "base_cost": 70,
+   "growth": 3.1,
+   "max_level": 10
+  },
+  {
+   "id": "crowd",
+   "base_cost": 110,
+   "growth": 3.3,
+   "max_level": 10
+  },
+  {
+   "id": "tips",
+   "base_cost": 160,
+   "growth": 4.0,
+   "max_level": 8
+  },
+  {
+   "id": "cook",
+   "base_cost": 1200,
+   "growth": 6.0,
+   "max_level": 6
+  },
+  {
+   "id": "waiter",
+   "base_cost": 1800,
+   "growth": 6.0,
+   "max_level": 6
+  }
+ ],
+ "branches": [
+  {
+   "id": "madurai",
+   "cost": 22000000,
+   "pay": 9000
+  },
+  {
+   "id": "coimbatore",
+   "cost": 38500000,
+   "pay": 13950
+  },
+  {
+   "id": "kochi",
+   "cost": 67375000,
+   "pay": 21623
+  },
+  {
+   "id": "bengaluru",
+   "cost": 117906250,
+   "pay": 33515
+  },
+  {
+   "id": "hyderabad",
+   "cost": 206335938,
+   "pay": 51948
+  },
+  {
+   "id": "mumbai",
+   "cost": 361087891,
+   "pay": 80519
+  },
+  {
+   "id": "delhi",
+   "cost": 631903809,
+   "pay": 124805
+  },
+  {
+   "id": "singapore",
+   "cost": 1105831665,
+   "pay": 193448
+  }
+ ],
+ "achievements": [
+  {
+   "id": "served",
+   "stat": "served",
+   "goal": 100
+  },
+  {
+   "id": "streak",
+   "stat": "streak",
+   "goal": 15
+  },
+  {
+   "id": "menu",
+   "stat": "dishes",
+   "goal": 6
+  },
+  {
+   "id": "allmenu",
+   "stat": "dishes",
+   "goal": 12
+  },
+  {
+   "id": "hotel",
+   "stat": "place",
+   "goal": 3
+  },
+  {
+   "id": "branch",
+   "stat": "branches",
+   "goal": 1
+  },
+  {
+   "id": "empire",
+   "stat": "branches",
+   "goal": 8
+  }
+ ]
+}

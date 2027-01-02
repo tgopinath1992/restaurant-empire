@@ -4,6 +4,36 @@
    "size": "1536x1024",
    "transparent": false,
    "prompt": "Create an image, landscape 3:2 (1536x1024). Key art for a game called Restaurant Empire: a glowing South Indian street food cart in the centre foreground with a golden crisp dosa on a hot tawa, idlis steaming, brass tumblers of filter coffee, coconut chutney and colourful spices; behind it the cart grows into a cosy cafe, then a grand multi-storey restaurant with warm windows at dusk. Main subject centred, with spare room at left and right. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no text, no letters, blank signs, no logos, no watermark."
+  },
+  "food-dishes": {
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Create an image, landscape 1536x1024, fully transparent background. A game sprite sheet: exactly 12 separate South Indian dishes in a strict grid of 4 columns and 3 rows, each centred in its cell, same visual size, seen from slightly above, clear empty space between them, nothing touching. Row 1: filter coffee in a brass tumbler and davara; three white idlis on a steel plate; a golden rolled masala dosa on a banana leaf; coconut rice in a bowl. Row 2: sambar in a small brass pot; milk payasam in a glass bowl with cashews; potato bonda, three round fritters; yellow-brown tamarind rice on a leaf. Row 3: banana bajji, flat golden fritters; sweet brown pongal in a clay pot with cashews; orange kesari sweet in a neat mound; white kozhukattai dumplings on a leaf. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no text, no letters, no grid lines, no watermark."
+  },
+  "food-items": {
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Create an image, landscape 1536x1024, fully transparent background. A game sprite sheet: exactly 12 separate objects in a strict grid of 4 columns and 3 rows, each centred in its cell, same visual size, clear empty space between them, nothing touching. Row 1: a small open sack of white rice; a bowl of split lentils; half a coconut; two potatoes. Row 2: a wooden scoop of pale semolina; a steel jug of milk; roasted coffee beans in a cup; a bunch of yellow bananas. Row 3: brown tamarind pods; a block of golden jaggery; one thick gold coin with a plain banyan leaf stamped on it; a shiny brass service bell. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no text, no letters, no grid lines, no watermark."
+  },
+  "food-cart": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: a small South Indian street at golden dusk, seen straight on from behind a wooden food cart counter; the cart counter top is a wide, empty, clean wooden surface across the whole lower third of the picture; above it a green striped awning edge with warm hanging bulbs along the top; beyond, soft-focus tiled-roof houses, a banyan tree and purple-orange sky. Calm, uncluttered middle. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no food, no text, no letters, no signs with writing, no watermark."
+  },
+  "food-cafe": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: the inside of a cosy South Indian cafe in morning light, seen straight on from behind the serving counter; the counter top is a wide, empty, clean teak surface across the whole lower third of the picture; beyond it soft-focus wooden tables, blue-green walls, patterned floor tiles, tall windows with plants, brass lamps hanging along the top. Calm, uncluttered middle. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no food, no text, no letters, no signs with writing, no watermark."
+  },
+  "food-restaurant": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: the inside of a lively South Indian family restaurant in the evening, seen straight on from behind the serving counter; the counter top is a wide, empty, clean polished dark wood surface across the whole lower third of the picture; beyond it soft-focus carved wooden pillars, long tables, deep red walls, brass oil lamps and flower garlands hanging along the top, warm light. Calm, uncluttered middle. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no food, no text, no letters, no signs with writing, no watermark."
+  },
+  "food-hotel": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: the inside of a grand modern hotel kitchen, seen straight on from behind the serving pass; the pass is a wide, empty, clean white marble surface across the whole lower third of the picture; beyond it soft-focus steel stoves with small blue flames, copper pots hanging along the top, teal tiles and warm heat lamps. Calm, uncluttered middle. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no food, no text, no letters, no signs with writing, no watermark."
   }
  }
 }
