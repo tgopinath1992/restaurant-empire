@@ -4,7 +4,7 @@
   "name": "Restaurant Empire",
   "tagline": "Grow one small kitchen into a restaurant empire.",
   "description": "A living South Indian restaurant that runs by itself: guests, cooks and waiters in motion, 12 dishes to discover, and kitchens in eight cities.",
-  "overview": "Guests walk in, find a table and order, and the whole place starts to move: an elephant at the coffee filter, a tiger at the dosa griddle, a monkey running plates to the tables. It works by itself, and it works better with you. Tap a guest to cheer them up, tap a cook to hurry, look after the star guests, and enjoy the festival hour when everybody comes at once and pays double. Put two ingredients together to discover idli, masala dosa, sweet pongal and more, each with a short note. Move from a street cart to a café, a family restaurant and a hotel kitchen, then open branches from Madurai to Singapore. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
+  "overview": "Guests walk in, find a table and order, and the whole place starts to move: an elephant at the coffee filter, a tiger at the dosa griddle, a monkey running plates to the tables. It works by itself, and it works better with you. Tap a guest to cheer them up, tap a cook to hurry, look after the star guests, and enjoy the festival hour when everybody comes at once and pays double. Put two ingredients together to discover idli, masala dosa, sweet pongal and more, each with a short note. Move from a street cart to a café, a family restaurant and a hotel kitchen, then open branches from Madurai to Singapore. It runs in the browser and has not been tested on many phones yet. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Simulation",
@@ -53,7 +53,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "beta",
+  "status": "live",
   "forKids": true,
   "ageRange": "7+",
   "devices": [
