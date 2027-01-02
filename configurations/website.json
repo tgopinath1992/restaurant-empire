@@ -1,0 +1,56 @@
+{
+  "id": "p03",
+  "slug": "restaurant-empire",
+  "name": "Restaurant Empire",
+  "tagline": "Grow one small kitchen into a restaurant empire.",
+  "description": "Grow one small kitchen into a restaurant empire. Regional dishes to discover by combining ingredients, starting with South Indian food.",
+  "overview": "Restaurant Empire is a planned game in the Progression Universe. Cook orders by hand, hire staff to take over each station, then tune the menu and the queue. You climb step by step: street cart, café, family restaurant, hotel kitchen, then branches in other cities. What makes it different: regional dishes to discover by combining ingredients, starting with South Indian food. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "category": "Progression Universe",
+  "alsoIn": [
+    "Simulation",
+    "Family"
+  ],
+  "tags": [
+    "tycoon",
+    "simulation",
+    "progression"
+  ],
+  "coverImage": "/games/restaurant-empire/card.jpg",
+  "screenshots": [],
+  "trailerUrl": null,
+  "gameUrl": null,
+  "googlePlayUrl": null,
+  "appStoreUrl": null,
+  "sourceUrl": "https://github.com/tgopinath1992/restaurant-empire",
+  "version": "0.0.0",
+  "updatedDate": "2027-01-02",
+  "playerMode": [
+    "single"
+  ],
+  "minPlayers": 1,
+  "maxPlayers": 1,
+  "difficulty": "Easy",
+  "difficultyLevels": [],
+  "featured": false,
+  "status": "coming-soon",
+  "forKids": true,
+  "ageRange": "7+",
+  "devices": [
+    "Web",
+    "Mobile web",
+    "Tablet",
+    "Desktop"
+  ],
+  "features": [
+    "From a street cart to branches in other cities",
+    "Cook by hand, then hire and train staff",
+    "Regional dishes to discover, starting with South Indian food",
+    "Menus and queues to tune"
+  ],
+  "howToPlay": [
+    "Cook orders by hand, hire staff to take over each station, then tune the menu and the queue.",
+    "Street cart, café, family restaurant, hotel kitchen, then branches in other cities.",
+    "Regional dishes to discover by combining ingredients, starting with South Indian food."
+  ],
+  "accent": "#F26B3A"
+}
