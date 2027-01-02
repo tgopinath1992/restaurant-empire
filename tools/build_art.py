@@ -9,10 +9,15 @@ def save(im, rel, q=88):
     p = out / rel; p.parent.mkdir(parents=True, exist_ok=True)
     im.save(p, **({"quality": q, "method": 6} if p.suffix == ".webp" else {"optimize": True}))
 
-def cells(name, cols, rows, size, pad=6, floor=10):
+def cells(name, cols, rows, size, pad=6, floor=10, low=False, haze=0, cut=()):
     """Each picture of a sheet, trimmed and centred in a square. Shapes are found by what touches
-    what, and belong to the cell their middle is in, so a part that crosses a grid line stays whole."""
-    sheet = Image.open(src / name).convert("RGBA"); w, h = sheet.width / cols, sheet.height / rows; k = 4
+    what, and belong to the cell their middle is in, so a part that crosses a grid line stays whole. `low` stands them on the bottom edge.
+    `haze` is the strongest see-through mist around the shapes, which is taken away.
+    `cut` lists thin gaps to open where two pictures touch."""
+    sheet = Image.open(src / name).convert("RGBA")
+    if haze: sheet.putalpha(sheet.getchannel("A").point(lambda a: max(0, min(255, (a - haze) * 255 // (246 - haze)))))
+    for box in cut: sheet.paste((0, 0, 0, 0), box)
+    w, h = sheet.width / cols, sheet.height / rows; k = 4
     small = sheet.getchannel("A").resize((sheet.width//k, sheet.height//k), Image.BOX); sw, sh = small.size
     on = [a > floor for a in small.tobytes()]; masks = [Image.new("L", small.size) for _ in range(cols*rows)]
     for start in range(sw*sh):
@@ -41,7 +46,7 @@ def cells(name, cols, rows, size, pad=6, floor=10):
                 for x in range(fw):
                     edge = min(x, y, fw-1-x, fh-1-y) / 42
                     if edge < 1 and px[x, y][3] < 200: px[x, y] = (*px[x, y][:3], round(px[x, y][3] * edge))
-        sq = Image.new("RGBA", (size, size)); sq.alpha_composite(cell, ((size-cell.width)//2, (size-cell.height)//2))
+        sq = Image.new("RGBA", (size, size)); sq.alpha_composite(cell, ((size-cell.width)//2, size-pad-cell.height if low else (size-cell.height)//2))
         yield sq
 
 def scene(name, rel):
@@ -61,5 +66,9 @@ dishes = ["coffee", "idli", "dosa", "coconut_rice", "sambar", "payasam", "bonda"
 for im, n in zip(cells("food-dishes.webp", 4, 3, 288), dishes): save(im, f"dishes/{n}.webp")
 items = ["rice", "lentils", "coconut", "potato", "semolina", "milk", "coffee", "banana", "tamarind", "jaggery", "coin", "bell"]
 for im, n in zip(cells("food-items.webp", 4, 3, 224), items): save(im, f"items/{n}.webp")
-for n in ["cart", "cafe", "restaurant", "hotel"]: scene(f"food-{n}.webp", f"places/{n}.webp")
+names = ["elephant", "tiger", "monkey", "peacock", "bear", "rabbit", "cat", "dog", "cow", "panda", "goat", "parrot"]
+for im, n in zip(cells("food-people.webp", 4, 3, 320, 4, floor=10, low=True, haze=120, cut=[(470, 336, 690, 341)]), names): save(im, f"people/{n}.webp", 90)
+names = ["coffee", "steamer", "griddle", "pot", "fryer", "sweets", "table", "stool", "desk", "palm", "lamp", "rug"]
+for im, n in zip(cells("food-furniture.webp", 4, 3, 320, 4, floor=8, low=True, haze=40), names): save(im, f"rooms/{n}.webp", 90)
+for n in ["cart", "cafe", "restaurant", "hotel"]: scene(f"room-{n}.webp", f"places/{n}.webp")
 brand(.505, .6, .78, .95, "items/bell.webp")

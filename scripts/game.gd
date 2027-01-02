@@ -1,13 +1,17 @@
 class_name RestaurantGame
 ## All rules of Restaurant Empire. No drawing and no input here, so tests can play it.
 
-signal served(slot: int, coins: float, quality: int)
-signal left(slot: int)
+## The kitchen runs itself: guests come in, cooks cook, waiters carry, guests eat and pay.
+## The player makes it grow, and can lend a hand: hurry a cook, or cheer up a guest.
+
+signal paid(slot: int, coins: float, vip: bool)
+signal cooked(slot: int)
+signal rushed
 signal achievement(id: String)
 
 const SAVE_VERSION := 1
-enum { WAITING, COOKING, READY }
-enum { COLD, GOOD, PERFECT }
+enum { COMING, WAITING, COOKING, READY, CARRIED, EATING, LEAVING }
+const GUESTS := ["bear", "rabbit", "cat", "dog", "cow", "panda", "goat", "parrot"]
 var cfg: Dictionary
 var wallet := BTWallet.new()
 var menu: BTLevels
@@ -18,10 +22,12 @@ var known := {}
 var tried := {}
 var place := 0
 var branches := 0
-## One entry per seat: {} when empty, or dish, state, time.
+## One entry per table: {} when free, or who, dish, state, time, vip, happy, stove.
 var seats: Array = []
-var streak := 0
-var _next := 0.8
+## Time left of a busy festival hour, and plates served towards the next one.
+var rush := 0.0
+var meter := 0
+var _next := 0.3
 var _dishes := {}
 
 func _init() -> void:
@@ -43,8 +49,15 @@ func _set_seats() -> void:
 func stoves() -> int:
 	return int(cfg.places[place].stoves)
 
-func busy_stoves() -> int:
-	return seats.filter(func(s: Dictionary) -> bool: return not s.is_empty() and s.state == COOKING).size()
+## One cook from the start. Every stove can have one.
+func cooks() -> int:
+	return mini(1 + upgrades.level("cook"), stoves())
+
+func waiters() -> int:
+	return 1 + upgrades.level("waiter")
+
+func count(state: int) -> int:
+	return seats.filter(func(s: Dictionary) -> bool: return not s.is_empty() and s.state == state).size()
 
 func ingredients() -> Array:
 	var r := []
@@ -53,92 +66,131 @@ func ingredients() -> Array:
 	return r
 
 func price(id: String) -> float:
-	return float(_dishes[id].price) * (1.0 + 0.3 * menu.level(id)) * BTEconomy.milestone_multiplier(menu.level(id), [10, 20, 30]) * float(cfg.places[place].mult) * (1.0 + float(cfg.menu_bonus) * (known.size() - 1))
+	return float(_dishes[id].price) * (1.0 + 0.3 * menu.level(id)) * BTEconomy.milestone_multiplier(menu.level(id), [10, 20, 30]) * float(cfg.places[place].mult) * (1.0 + float(cfg.menu_bonus) * (known.size() - 1)) * (1.0 + 0.15 * upgrades.level("tips"))
 
 func cook_time(id: String) -> float:
-	return float(_dishes[id].cook) / (1.0 + 0.12 * upgrades.level("stove"))
+	return float(_dishes[id].cook) / (1.0 + 0.14 * upgrades.level("stove"))
 
 func order_every() -> float:
-	return float(cfg.order_every) / ((1.0 + 0.16 * upgrades.level("crowd")) * (1.0 + 0.3 * place))
+	return float(cfg.order_every) / ((1.0 + 0.16 * upgrades.level("crowd")) * (1.0 + 0.35 * place)) * (0.3 if rush > 0.0 else 1.0)
 
-func fresh_time() -> float:
-	return float(cfg.fresh) + 0.4 * upgrades.level("tips")
+func carry_time() -> float:
+	return float(cfg.carry) / (1.0 + 0.1 * upgrades.level("waiter"))
 
-## How long a hired cook or waiter takes, or INF when there is none.
-func staff_delay(id: String) -> float:
-	var n := upgrades.level(id)
-	return 3.2 * pow(0.68, n - 1) if n > 0 else INF
+## Plates a second once everything runs, limited by guests, tables, cooks and waiters.
+func plates() -> float:
+	var t := 0.0
+	for id in known:
+		t += cook_time(id)
+	t /= known.size()
+	var visit := 2.0 * float(cfg.walk) + t + carry_time() + float(cfg.eat)
+	return minf(minf(1.0 / (order_every() if rush <= 0.0 else order_every() / 0.3), seats.size() / visit), minf(cooks() / t, waiters() / (carry_time() * 2.0)))
 
-func streak_bonus() -> float:
-	return minf(streak, 20) * 0.03
+func rate() -> float:
+	var p := 0.0
+	for id in known:
+		p += price(id)
+	return p / known.size() * plates() + branch_rate()
 
-func start(slot: int) -> bool:
-	var s: Dictionary = seats[slot]
-	if s.is_empty() or s.state != WAITING or busy_stoves() >= stoves():
+## Lend a hand: the cook finishes this dish much sooner.
+func hurry(i: int) -> bool:
+	var s: Dictionary = seats[i]
+	if s.is_empty() or s.state != COOKING:
 		return false
-	s.state = COOKING
-	s.time = 0.0
+	s.time += cook_time(s.dish) * 0.35
+	stats.add("hurried")
 	return true
 
-func serve(slot: int, by_hand := true) -> bool:
-	var s: Dictionary = seats[slot]
-	if s.is_empty() or s.state != READY:
-		return false
-	var q := GOOD
-	if s.time <= fresh_time():
-		q = PERFECT
-	elif s.time > float(cfg.cold):
-		q = COLD
-	# Waiters are reliable, but the tip for a perfect plate is for the player's own timing.
-	var coins := price(s.dish)
-	if by_hand:
-		streak = streak + 1 if q == PERFECT else 0
-		stats.raise_to("streak", streak)
-		coins *= [0.6, 1.0, 1.5][q] * (1.0 + streak_bonus())
-	elif q == COLD:
-		coins *= 0.6
-	wallet.add("coins", coins)
-	stats.add("served")
-	seats[slot] = {}
-	served.emit(slot, coins, q if by_hand else GOOD)
-	return true
+## A smile for a guest who waits or eats. Once for each guest, and worth a tip.
+func cheer(i: int) -> float:
+	var s: Dictionary = seats[i]
+	if s.is_empty() or s.happy or s.state == COMING or s.state == LEAVING:
+		return 0.0
+	s.happy = true
+	var v := price(s.dish) * 0.4
+	wallet.add("coins", v)
+	stats.add("hearts")
+	return v
 
-## What a tap on a seat does: start it, or serve it.
-func touch(slot: int) -> bool:
-	return start(slot) or serve(slot)
+func _arrive() -> void:
+	var free := []
+	for i in seats.size():
+		if seats[i].is_empty():
+			free.append(i)
+	if free.is_empty():
+		return
+	seats[free.pick_random()] = {"who": GUESTS.pick_random(), "dish": _pick(), "state": COMING, "time": 0.0, "vip": randf() < float(cfg.vip_chance), "happy": false, "stove": -1}
+
+func _free_stove() -> int:
+	var used := {}
+	for s in seats:
+		if not s.is_empty() and s.state == COOKING:
+			used[s.stove] = true
+	for i in cooks():
+		if not used.has(i):
+			return i
+	return -1
 
 func tick(delta: float) -> void:
 	wallet.add("coins", branch_rate() * delta)
+	rush = maxf(rush - delta, 0.0)
 	_next -= delta
 	if _next <= 0.0:
 		_next = order_every()
-		for i in seats.size():
-			if seats[i].is_empty():
-				seats[i] = {"dish": _pick(), "state": WAITING, "time": 0.0}
-				break
-	var cooks := staff_delay("cook")
-	var waiters := staff_delay("waiter")
-	for i in seats.size():
+		_arrive()
+	# The guest who has waited longest is served first.
+	var order := range(seats.size()).filter(func(i: int) -> bool: return not seats[i].is_empty())
+	order.sort_custom(func(a: int, b: int) -> bool: return seats[a].time > seats[b].time)
+	for i in order:
 		var s: Dictionary = seats[i]
-		if s.is_empty():
-			continue
 		s.time += delta
-		match s.state:
+		match int(s.state):
+			COMING:
+				if s.time >= float(cfg.walk):
+					_to(s, WAITING)
 			WAITING:
-				if s.time >= cooks and start(i):
-					continue
-				if s.time > float(cfg.patience):
-					seats[i] = {}
-					streak = 0
-					left.emit(i)
+				var k := _free_stove()
+				if k >= 0:
+					s.stove = k
+					_to(s, COOKING)
 			COOKING:
 				if s.time >= cook_time(s.dish):
-					s.state = READY
-					s.time = 0.0
+					_to(s, READY)
+					cooked.emit(i)
 			READY:
-				if s.time >= waiters + fresh_time():
-					serve(i, false)
+				if count(CARRIED) < waiters():
+					_to(s, CARRIED)
+			CARRIED:
+				if s.time >= carry_time():
+					_to(s, EATING)
+			EATING:
+				if s.time >= float(cfg.eat):
+					_pay(i)
+			LEAVING:
+				if s.time >= float(cfg.walk):
+					seats[i] = {}
 	achievements.check(stats)
+
+func _to(s: Dictionary, state: int) -> void:
+	s.state = state
+	s.time = 0.0
+
+func _pay(i: int) -> void:
+	var s: Dictionary = seats[i]
+	var v := price(s.dish) * (float(cfg.vip_pay) if s.vip else 1.0) * (2.0 if rush > 0.0 else 1.0)
+	wallet.add("coins", v)
+	stats.add("served")
+	if s.vip:
+		stats.add("vips")
+	_to(s, LEAVING)
+	paid.emit(i, v, s.vip)
+	if rush <= 0.0:
+		meter += 1
+		if meter >= int(cfg.rush_plates):
+			meter = 0
+			rush = float(cfg.rush_time)
+			stats.add("rushes")
+			rushed.emit()
 
 ## Newer, dearer dishes are ordered a little more often.
 func _pick() -> String:
@@ -195,19 +247,9 @@ func open_branch() -> bool:
 	stats.raise_to("branches", branches)
 	return true
 
-## With both cooks and waiters the kitchen also runs while the player is away, at half speed.
+## The team keeps going while the player is away, at half speed.
 func away_rate() -> float:
-	var r := branch_rate()
-	if upgrades.level("cook") > 0 and upgrades.level("waiter") > 0:
-		var p := 0.0
-		var t := 0.0
-		for id in known:
-			p += price(id)
-			t += cook_time(id)
-		p /= known.size()
-		t /= known.size()
-		r += p * minf(1.0 / order_every(), stoves() / (t + 1.0)) * 0.5
-	return r
+	return (rate() - branch_rate()) * 0.5 + branch_rate()
 
 func apply_offline(seconds: float) -> float:
 	var v := away_rate() * seconds

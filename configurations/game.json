@@ -1,9 +1,6 @@
 {
  "offline_cap_hours": 8,
- "order_every": 3.6,
- "patience": 24.0,
- "fresh": 3.0,
- "cold": 11.0,
+ "order_every": 2.0,
  "menu_bonus": 0.1,
  "dishes": [
   {
@@ -157,7 +154,7 @@
    "cost": 0,
    "mult": 1,
    "stoves": 2,
-   "seats": 3,
+   "seats": 4,
    "items": [
     "coffee",
     "milk",
@@ -168,10 +165,10 @@
   },
   {
    "id": "cafe",
-   "cost": 2500,
+   "cost": 800,
    "mult": 4,
    "stoves": 3,
-   "seats": 4,
+   "seats": 6,
    "items": [
     "potato",
     "jaggery"
@@ -179,10 +176,10 @@
   },
   {
    "id": "restaurant",
-   "cost": 90000,
+   "cost": 40000,
    "mult": 18,
    "stoves": 4,
-   "seats": 5,
+   "seats": 8,
    "items": [
     "tamarind",
     "semolina"
@@ -190,10 +187,10 @@
   },
   {
    "id": "hotel",
-   "cost": 2800000,
+   "cost": 1800000,
    "mult": 85,
-   "stoves": 5,
-   "seats": 6,
+   "stoves": 6,
+   "seats": 10,
    "items": [
     "banana"
    ]
@@ -202,33 +199,33 @@
  "upgrades": [
   {
    "id": "stove",
-   "base_cost": 70,
-   "growth": 3.1,
-   "max_level": 10
+   "base_cost": 60,
+   "growth": 2.9,
+   "max_level": 12
   },
   {
    "id": "crowd",
-   "base_cost": 110,
-   "growth": 3.3,
-   "max_level": 10
-  },
-  {
-   "id": "tips",
-   "base_cost": 160,
-   "growth": 4.0,
-   "max_level": 8
+   "base_cost": 45,
+   "growth": 2.9,
+   "max_level": 12
   },
   {
    "id": "cook",
-   "base_cost": 1200,
-   "growth": 6.0,
-   "max_level": 6
+   "base_cost": 140,
+   "growth": 7,
+   "max_level": 5
   },
   {
    "id": "waiter",
-   "base_cost": 1800,
-   "growth": 6.0,
-   "max_level": 6
+   "base_cost": 110,
+   "growth": 7,
+   "max_level": 5
+  },
+  {
+   "id": "tips",
+   "base_cost": 220,
+   "growth": 3.4,
+   "max_level": 10
   }
  ],
  "branches": [
@@ -280,9 +277,24 @@
    "goal": 100
   },
   {
-   "id": "streak",
-   "stat": "streak",
-   "goal": 15
+   "id": "served1000",
+   "stat": "served",
+   "goal": 1000
+  },
+  {
+   "id": "rush",
+   "stat": "rushes",
+   "goal": 5
+  },
+  {
+   "id": "vip",
+   "stat": "vips",
+   "goal": 10
+  },
+  {
+   "id": "hearts",
+   "stat": "hearts",
+   "goal": 50
   },
   {
    "id": "menu",
@@ -309,5 +321,12 @@
    "stat": "branches",
    "goal": 8
   }
- ]
+ ],
+ "walk": 1.5,
+ "carry": 1.4,
+ "eat": 3.0,
+ "rush_plates": 25,
+ "rush_time": 14,
+ "vip_chance": 0.06,
+ "vip_pay": 5
 }

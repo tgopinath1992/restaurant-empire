@@ -1,28 +1,28 @@
 {
- "id": "restaurant-empire",
- "title": "Restaurant Empire",
- "slug": "restaurant-empire",
- "order": 3,
- "tagline": "Grow one small kitchen into a restaurant empire.",
- "category": "Progression Universe",
- "tags": [
-  "Tycoon",
-  "Simulation"
- ],
- "version": "0.1.0",
- "status": "vertical-slice",
- "android_package": "com.baniantree.restaurantempire",
- "platforms": [
-  "Web",
-  "Android"
- ],
- "languages": [
-  "en"
- ],
- "accessibility": [
-  "Keyboard play",
-  "Less movement",
-  "High contrast",
-  "Larger text"
- ]
+  "id": "restaurant-empire",
+  "title": "Restaurant Empire",
+  "slug": "restaurant-empire",
+  "order": 3,
+  "tagline": "Grow one small kitchen into a restaurant empire.",
+  "category": "Progression Universe",
+  "tags": [
+    "Tycoon",
+    "Simulation"
+  ],
+  "version": "0.2.0",
+  "status": "vertical-slice",
+  "android_package": "com.baniantree.restaurantempire",
+  "platforms": [
+    "Web",
+    "Android"
+  ],
+  "languages": [
+    "en"
+  ],
+  "accessibility": [
+    "Keyboard play",
+    "Less movement",
+    "High contrast",
+    "Larger text"
+  ]
 }

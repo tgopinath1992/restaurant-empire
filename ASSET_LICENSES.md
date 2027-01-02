@@ -2,7 +2,7 @@
 
 | Files | Source | Licence | Credit needed |
 |---|---|---|---|
-| `assets/brand/`, `assets/dishes/`, `assets/items/`, `assets/places/` | Made for this game with ChatGPT image generation on the owner's account, 2027-01-02. Prompts: `asset-prompts/prompts.json`. Cut and optimised by `tools/build_art.py` | Owned under OpenAI's terms of use; all rights reserved by BanianTree Games | No |
+| `assets/brand/`, `assets/dishes/`, `assets/items/`, `assets/people/`, `assets/places/`, `assets/rooms/` | Made for this game with ChatGPT image generation on the owner's account, 2027-01-02. Prompts: `asset-prompts/prompts.json`. Cut and optimised by `tools/build_art.py` | Owned under OpenAI's terms of use; all rights reserved by BanianTree Games | No |
 | `audio/` | Synthesised by `tools/build_audio.py`, no samples | Original work, all rights reserved | No |
 | `assets/fonts/BalooThambi2.ttf` (`assets/fonts/`) | [Google Fonts, Baloo Thambi 2](https://fonts.google.com/specimen/Baloo+Thambi+2), Ek Type | SIL Open Font License 1.1, text in `assets/fonts/OFL.txt` | Licence text kept with the font |
 | Godot Engine 4.7.2 (in builds) | https://godotengine.org/license | MIT | Notice in the app's store listing or credits |

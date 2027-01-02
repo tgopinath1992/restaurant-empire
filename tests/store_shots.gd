@@ -25,7 +25,7 @@ func _ready() -> void:
 				if c.get_meta("toast", false):
 					c.free()
 			await get_tree().create_timer(0.5).timeout
-			await RenderingServer.frame_post_draw
+			RenderingServer.force_draw(false)
 			get_viewport().get_texture().get_image().save_png("%s/screen-%s%s.png" % [out, s[0], "" if i == 0 else "-%d" % (i + 1)])
 	get_tree().quit()
 
@@ -40,12 +40,16 @@ func scene(i: int) -> void:
 	g.upgrades.levels = {"stove": i * 2, "crowd": i, "tips": 1, "cook": maxi(0, i - 1), "waiter": maxi(0, i - 2)} if i < 5 else {}
 	g.branches = 3 if i == 3 else 0
 	g.wallet.add("coins", [640.0, 48200.0, 1.7e6, 4.4e7, 9000.0, 0.0][i])
-	g.stats.values["served"] = 240 if i < 5 else 0
-	g.streak = 7 if i < 5 else 0
+	g.stats.values.merge({"served": 240 if i < 5 else 0, "hearts": 20 if i < 5 else 0, "buys": 30}, true)
+	g.upgrades.levels.merge({"cook": [0, 2, 3, 5, 2, 0][i], "waiter": [0, 1, 2, 4, 1, 0][i]}, true)
 	g._next = 99.0
 	var ids := g.known.keys()
 	for k in g.seats.size():
-		g.seats[k] = {"dish": ids[(k * 3 + i) % ids.size()], "state": [2, 1, 0][k % 3], "time": [0.1, 1.3, 6.0][k % 3]}
+		var st: int = [5, 2, 5, 3, 4, 2, 6, 0, 2, 5][(k + i) % 10]
+		g.seats[k] = {"who": g.GUESTS[(k * 3 + i) % 8], "dish": ids[(k * 3 + i) % ids.size()], "state": st, "time": [0.7, 0.1, 1.3, 0.1, 0.8, 0.4, 0.9][st], "vip": k == 2, "happy": k % 3 == 0, "stove": k % g.cooks()}
+	if i == 3:
+		g.rush = 11.0
+		main.view.party()
 	main.open_tab(["kitchen", "menu", "discover", "empire", "discover", "kitchen"][i])
 	if i == 4:
 		main._pick = ["rice", "potato"]

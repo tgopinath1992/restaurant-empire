@@ -9,8 +9,14 @@ func _ready() -> void:
 	main.game.wallet.add("coins", 1e12)
 	for i in 200:
 		main._process(0.1)
-		main._touch(main.view.most_urgent())
+		main.view._process(0.1)
+		main.view.lend_a_hand()
 	var ok: bool = main.game.stats.value("served") > 3
+	ok = ok and main.game.stats.value("hearts") > 0 and main.game.stats.value("buys") > 0
+	main.air.bring_gift()
+	ok = ok and main.air.touch(main.air.gift_place())
+	main.set_speed(4)
+	main.set_speed(1)
 	main._pick = ["rice", "lentils"]
 	main._try_pair()
 	ok = ok and main.game.known.has("idli")

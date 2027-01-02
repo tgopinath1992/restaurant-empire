@@ -1,12 +1,15 @@
-# Status: 0.1.0, small playable version
+# Status: 0.2.0, small playable version
+
+## New in 0.2.0
+Rebuilt: a living dining room with animal cooks, waiters and guests, a cook line that works by itself, festival hours, star guests and a speed button.
 
 ## In the game
-Tap an order to cook it, and serve it while it glows. Find 12 South Indian dishes by pairing ingredients, move from a street cart to a café, a family restaurant and a hotel kitchen, hire cooks and waiters, then open branches in eight cities.
+Guests walk in, sit down and order. Cooks prepare the plates, waiters carry them, and happy guests pay. You run the place: cheer guests, hurry a cook, and call for festival hours when everybody comes at once. Find 12 South Indian dishes by pairing ingredients, move from a street cart to a café, a family restaurant and a hotel kitchen, then open branches in eight cities.
 
 It also has achievements, settings, saving on the device, original sounds, and layouts for upright phones and wide screens.
 
 ## Checked
-- A steady player in the automatic test opens the last branch in about 50 minutes, with no wait longer than 9 minutes between steps.
+- The autopilot and a steady player open the last of eight branches in about 36 minutes in the automatic test, with the first move after about 7 minutes.
 - Rules, saving, broken saves, every tab and every pop-up are tested on each push.
 
 ## Not done
